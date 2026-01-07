@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L3 AJS - Асинхронный JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .method-title {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .data-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 10px 0;
+            background: #fafafa;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        pre {
+            background: #f8f8f8;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .explanation {
+            background: #e8f4ff;
+            padding: 15px;
+            border-left: 4px solid #2196F3;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Лабораторная работа 3: Асинхронный JavaScript</h1>
+    
+    <div class="explanation">
+        <h3>📚 Event Loop - Объяснение:</h3>
+        <p><strong>Event Loop</strong> - это механизм в JavaScript, который позволяет выполнять асинхронные операции, не блокируя основной поток выполнения.</p>
+        <p><strong>Как это работает:</strong></p>
+        <ol>
+            <li>Синхронный код выполняется сразу (Call Stack)</li>
+            <li>Асинхронные операции (fetch, setTimeout) отправляются в Web APIs</li>
+            <li>Когда асинхронная операция завершается, её callback попадает в Callback Queue</li>
+            <li>Event Loop постоянно проверяет, пуст ли Call Stack</li>
+            <li>Если Call Stack пуст, Event Loop перемещает callback из Callback Queue в Call Stack</li>
+        </ol>
+        <p>Это позволяет JavaScript быть однопоточным, но обрабатывать множество асинхронных операций!</p>
+    </div>
+
+    <div class="section">
+        <h2 class="method-title">1. Использование Callbacks</h2>
+        <button onclick="getPostsWithCallback()">Получить посты (сортировка по title)</button>
+        <button onclick="getCommentsWithCallback()">Получить комментарии (сортировка по имени)</button>
+        <div id="callback-result" class="data-container"></div>
+    </div>
+
+    <div class="section">
+        <h2 class="method-title">2. Использование Promises</h2>
+        <button onclick="getUsersWithPromise()">Получить пользователей (только нужные поля)</button>
+        <button onclick="getTodosWithPromise()">Получить задачи (только невыполненные)</button>
+        <div id="promise-result" class="data-container"></div>
+    </div>
+
+    <div class="section">
+        <h2 class="method-title">3. Использование Async/Await</h2>
+        <button onclick="getAllDataWithAsync()">Получить все данные (Async/Await)</button>
+        <div id="async-result" class="data-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
